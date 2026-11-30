@@ -3,7 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Follow municipal planning application changes in Belleville, Quinte West and Prince Edward County.">
+  <meta name="description" content="Follow municipal planning application changes, statuses, and published meeting dates in Belleville, Quinte West and Prince Edward County.">
+  <meta property="og:title" content="GavelNorth Watch | Ontario planning tracker">
+  <meta property="og:description" content="Searchable public directory, observed changes, and free RSS feed for Ontario municipal planning applications.">
+  <meta property="og:type" content="website">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="watch.css">
   <link rel="alternate" href="feed.xml" type="application/rss+xml" title="GavelNorth Watch">
@@ -11,23 +14,29 @@
   <title>GavelNorth Watch | Ontario planning tracker</title>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="masthead">
     <div class="frame masthead-inner">
       <a class="brand" href="./">GavelNorth<span> Watch</span></a>
-      <a class="subscribe" href="feed.xml">Subscribe via RSS <span aria-hidden="true">↗</span></a>
+      <nav class="masthead-links" aria-label="Feeds">
+        <a class="subscribe" href="watch.json">JSON</a>
+        <a class="subscribe" href="feed.xml">Subscribe via RSS <span aria-hidden="true">↗</span></a>
+      </nav>
     </div>
   </header>
-  <main class="frame">
+  <main id="main" class="frame">
     <section class="intro" aria-labelledby="page-heading">
       <p class="eyebrow">Quinte region · Ontario</p>
       <h1 id="page-heading">Planning application tracker</h1>
       <p class="description">Follow application status changes and published meeting dates from Belleville, Quinte West and Prince Edward County.</p>
       <p id="last-check" class="timestamp">Loading source checks…</p>
     </section>
+
     <section aria-labelledby="sources-heading">
       <h2 id="sources-heading">Source coverage</h2>
       <div id="sources" class="sources"></div>
     </section>
+
     <section class="directory" aria-labelledby="directory-heading">
       <h2 id="directory-heading">Planning records</h2>
       <div class="filters">
@@ -39,21 +48,71 @@
           <label for="municipality">Municipality</label>
           <select id="municipality"><option value="">All municipalities</option></select>
         </div>
+        <div class="filter">
+          <label for="app-type">Application type</label>
+          <select id="app-type"><option value="">All types</option></select>
+        </div>
+        <div class="filter">
+          <label for="app-status">Status</label>
+          <select id="app-status">
+            <option value="">All statuses</option>
+            <option value="__open__">Open / Active only</option>
+          </select>
+        </div>
         <div class="filter search">
           <label for="query">Search records</label>
           <input id="query" type="search" placeholder="File, project, type or status">
         </div>
       </div>
-      <p id="results" class="timestamp" role="status"></p>
+      <div class="toolbar">
+        <p id="results" class="timestamp" role="status"></p>
+        <div class="toolbar-actions">
+          <button id="clear-filters" class="btn-subtle" type="button" hidden>Clear filters</button>
+          <button id="export-csv" class="btn-subtle" type="button" hidden>Export CSV</button>
+        </div>
+      </div>
       <div class="records" id="records"></div>
       <button id="more" type="button" hidden>Show more records</button>
-      <noscript><p>Enable JavaScript to filter records, or open the <a href="feed.xml">RSS feed</a>.</p></noscript>
+      <noscript><p>Enable JavaScript to filter records, or open the <a href="feed.xml">RSS feed</a> or <a href="watch.json">JSON snapshot</a>.</p></noscript>
+    </section>
+
+    <section class="extras" aria-labelledby="digest-heading">
+      <div class="extra-card digest-preview">
+        <p class="eyebrow">Planned email alerts</p>
+        <h2 id="digest-heading">Filtered daily planning digest</h2>
+        <p>Skip manual checking across municipal maps. Our upcoming daily email digest sends only new or updated applications matching your chosen municipalities and application types—with direct links to the official municipal record.</p>
+        <div class="sample-alert" aria-label="Sample daily digest item">
+          <p class="sample-label">Example digest entry</p>
+          <p class="sample-title">Belleville · Rezoning · <code>PLZBA20250225</code></p>
+          <p class="sample-meta">Status: Active · Public meeting date added · Direct link to Belleville Development Applications</p>
+        </div>
+        <p class="timestamp">The public tracker and <a href="feed.xml">RSS feed</a> remain free. Questions or municipality requests: <a href="mailto:naphorus@gmail.com">naphorus@gmail.com</a>.</p>
+      </div>
+
+      <div class="extra-card trust-strip">
+        <p class="eyebrow">Privacy &amp; accuracy by design</p>
+        <h2>What we collect — and what we exclude</h2>
+        <ul>
+          <li><strong>Public metadata only:</strong> File references, application types, statuses and published dates from official municipal datasets.</li>
+          <li><strong>No personal information:</strong> Dedicated applicant, resident, contact, street-address and free-text fields are excluded.</li>
+          <li><strong>Official record prevails:</strong> We never rehost municipal PDFs; always confirm deadlines and decisions at the linked municipal source.</li>
+        </ul>
+        <p class="timestamp">Read our <a href="privacy.html">Privacy Policy</a>, <a href="bot.html">Bot Policy</a>, or <a href="takedown.html">request a correction</a>.</p>
+      </div>
     </section>
   </main>
   <footer>
     <div class="frame footer-inner">
-      <p>Confirm meeting dates and decisions with the municipality.</p>
-      <nav aria-label="Site information"><a href="privacy.html">Privacy</a><a href="takedown.html">Corrections</a></nav>
+      <p>Independent, unofficial Ontario planning tracker. Confirm meeting dates and decisions with the municipality.</p>
+      <nav aria-label="Site information">
+        <a href="./" aria-current="page">Tracker</a>
+        <a href="terms.html">Terms</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="disclaimer.html">Disclaimer</a>
+        <a href="refunds.html">Refunds</a>
+        <a href="takedown.html">Corrections &amp; Opt-out</a>
+        <a href="bot.html">Bot</a>
+      </nav>
     </div>
   </footer>
 </body>

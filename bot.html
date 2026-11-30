@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Information about GavelNorthBot: how we collect public Ontario municipal planning metadata politely and how to opt out.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="watch.css">
+  <title>About GavelNorthBot | GavelNorth Watch</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <a class="brand" href="./">GavelNorth<span> Watch</span></a>
+      <a class="subscribe" href="feed.xml">Subscribe via RSS <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="main" class="frame prose">
+    <p class="eyebrow"><a href="./">← Back to tracker</a></p>
+    <h1>About GavelNorthBot</h1>
+    <p class="timestamp">Last updated: 30 November 2026</p>
+    <p><strong>GavelNorthBot</strong> is the automated collector for GavelNorth Watch, an independent Ontario planning application tracker operated from Belleville, Ontario.</p>
+
+    <h2>How our collector behaves</h2>
+    <ul>
+      <li><strong>Public endpoints:</strong> Watch queries unauthenticated municipal GIS layers for the sources listed on the tracker.</li>
+      <li><strong>Scheduled refresh:</strong> The collector checks each source daily in bounded batches. Requests back off after transient errors.</li>
+      <li><strong>Selected fields:</strong> Watch requests file references or project labels, application types, statuses and selected published dates.</li>
+      <li><strong>No document rehosting:</strong> We link directly to each municipality’s official page or map.</li>
+    </ul>
+
+    <h2>Opt-out or technical contact</h2>
+    <p>If you administer a municipal website or GIS service and have questions, rate-limit preferences, or want your endpoint excluded, email <a href="mailto:naphorus@gmail.com">naphorus@gmail.com</a>. We honour opt-out requests within <strong>2 business days</strong>.</p>
+  </main>
+  <footer>
+    <div class="frame footer-inner">
+      <p>Independent, unofficial Ontario planning tracker. Confirm meeting dates and decisions with the municipality.</p>
+      <nav aria-label="Site information">
+        <a href="./">Tracker</a>
+        <a href="terms.html">Terms</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="disclaimer.html">Disclaimer</a>
+        <a href="refunds.html">Refunds</a>
+        <a href="takedown.html">Corrections &amp; Opt-out</a>
+        <a href="bot.html" aria-current="page">Bot</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
