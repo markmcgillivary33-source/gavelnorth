@@ -1,13 +1,60 @@
-<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GavelNorth: Canadian council agenda data</title><meta name="description" content="Canadian municipal council agenda data from public eSCRIBE portals."><link rel="stylesheet" href="style.css"></head><body><header><a class="brand" href="index.html">GavelNorth</a><a href="index.html#what">What it is</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="disclaimer.html">Disclaimer</a><a href="refunds.html">Refunds</a><a href="takedown.html">Opt-out</a></header><main>
-<h1>Council agendas, turned into usable data.</h1>
-<p class="lede">GavelNorth collects public council and committee meeting information from Canadian municipalities that publish on the eSCRIBE platform, and turns it into clean, searchable data for developers, consultants, journalists and community groups.</p>
-<h2 id="what">What it does</h2>
-<div class="card"><b>Council Agendas data tool.</b> Meeting lists, meeting types, dates, locations and links to the official agenda and minutes, from public municipal portals. Planned for the Apify Store, pay per use.</div>
-<div class="card"><b>GavelNorth Watch (coming).</b> Plain-English email alerts when new agenda items match your keywords and towns.</div>
-<div class="card"><b>Custom feeds.</b> Need specific coverage, such as every development application in one county? Get in touch.</div>
-<h2>Why it exists</h2>
-<p>Local decisions on zoning, development, procurement and by-laws are public, but spread across hundreds of separate portals. GavelNorth gathers them in one place so you can find them in time to act.</p>
-<h2>How we handle data</h2>
-<p>We collect only what municipalities publish openly. We link to the official documents instead of republishing them, and we keep personal information out of our datasets. See the <a href="privacy.html">privacy notice</a> and the <a href="takedown.html">opt-out and takedown page</a>.</p>
-<p><a class="btn" href="mailto:naphorus@gmail.com">Contact us</a></p>
-<p><small>GavelNorth is an independent service. It is not affiliated with eSCRIBE or any municipality.</small></p></main><footer>GavelNorth is a product name of Mark McGillivary, Belleville, Ontario, Canada &middot; <a href="mailto:naphorus@gmail.com">naphorus@gmail.com</a> &middot; <a href="terms.html">Terms</a> <a href="privacy.html">Privacy</a> <a href="disclaimer.html">Disclaimer</a> <a href="refunds.html">Refunds</a> <a href="takedown.html">Opt-out</a></footer></body></html>
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Follow municipal planning application changes in Belleville, Quinte West and Prince Edward County.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="watch.css">
+  <link rel="alternate" href="feed.xml" type="application/rss+xml" title="GavelNorth Watch">
+  <script src="watch.js" defer></script>
+  <title>GavelNorth Watch | Ontario planning tracker</title>
+</head>
+<body>
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <a class="brand" href="./">GavelNorth<span> Watch</span></a>
+      <a class="subscribe" href="feed.xml">Subscribe via RSS <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="frame">
+    <section class="intro" aria-labelledby="page-heading">
+      <p class="eyebrow">Quinte region · Ontario</p>
+      <h1 id="page-heading">Planning application tracker</h1>
+      <p class="description">Follow application status changes and published meeting dates from Belleville, Quinte West and Prince Edward County.</p>
+      <p id="last-check" class="timestamp">Loading source checks…</p>
+    </section>
+    <section aria-labelledby="sources-heading">
+      <h2 id="sources-heading">Source coverage</h2>
+      <div id="sources" class="sources"></div>
+    </section>
+    <section class="directory" aria-labelledby="directory-heading">
+      <h2 id="directory-heading">Planning records</h2>
+      <div class="filters">
+        <div class="modes" role="group" aria-label="Record view">
+          <button id="show-applications" type="button" aria-pressed="true">Applications</button>
+          <button id="show-changes" type="button" aria-pressed="false">Changes</button>
+        </div>
+        <div class="filter">
+          <label for="municipality">Municipality</label>
+          <select id="municipality"><option value="">All municipalities</option></select>
+        </div>
+        <div class="filter search">
+          <label for="query">Search records</label>
+          <input id="query" type="search" placeholder="File, project, type or status">
+        </div>
+      </div>
+      <p id="results" class="timestamp" role="status"></p>
+      <div class="records" id="records"></div>
+      <button id="more" type="button" hidden>Show more records</button>
+      <noscript><p>Enable JavaScript to filter records, or open the <a href="feed.xml">RSS feed</a>.</p></noscript>
+    </section>
+  </main>
+  <footer>
+    <div class="frame footer-inner">
+      <p>Confirm meeting dates and decisions with the municipality.</p>
+      <nav aria-label="Site information"><a href="privacy.html">Privacy</a><a href="takedown.html">Corrections</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

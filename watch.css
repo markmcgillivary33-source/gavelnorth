@@ -1,0 +1,67 @@
+:root {
+  color-scheme: light;
+  --ink: #192e2b;
+  --muted: #526460;
+  --paper: #f4f5ed;
+  --line: #d6ded4;
+  --accent: #1c604f;
+  --card: #fffefa;
+  font-family: system-ui, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--accent); text-underline-offset: .2em; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #267c66; outline-offset: 3px; }
+.frame { width: min(100% - 3rem, 1120px); margin-inline: auto; }
+.masthead { background: #172f2a; color: #fcfdf3; }
+.masthead-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 1.2rem; }
+.brand { color: inherit; font-weight: 770; font-size: 1.2rem; text-decoration: none; }
+.brand span { color: #aed4bc; font-weight: 540; }
+.subscribe { color: inherit; white-space: nowrap; font-size: .92rem; }
+.intro { padding: clamp(2rem, 6vw, 4.5rem) 0 1.8rem; }
+.eyebrow { color: var(--accent); font-weight: 740; margin: 0 0 .75rem; }
+h1 { font-family: Georgia, serif; font-size: clamp(2.35rem, 6vw, 4.45rem); line-height: 1.06; font-weight: 500; margin: 0; }
+h2 { font-size: 1.18rem; margin: 0 0 .85rem; }
+.description { max-width: 62ch; font-size: 1.13rem; line-height: 1.55; }
+.timestamp { color: var(--muted); font-size: .9rem; }
+.sources { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+.source-card { padding: .9rem 1rem; border: 1px solid var(--line); border-radius: .55rem; background: var(--card); }
+.source-card a { font-weight: 730; }
+.source-card p { font-size: .88rem; color: var(--muted); line-height: 1.45; margin: .45rem 0 0; }
+.source-card p:last-child { color: var(--ink); font-weight: 640; }
+.source-card[data-state="stale"] p:last-child { color: #8b3e14; }
+.directory { margin-block: 2.6rem 4rem; }
+.filters { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; }
+.modes { display: flex; gap: .18rem; padding: .2rem; border-radius: .47rem; background: #e3ebe1; align-self: end; }
+.modes button { border: 0; border-radius: .32rem; background: transparent; color: var(--ink); padding: .57rem .75rem; }
+.modes button[aria-pressed="true"] { background: var(--accent); color: white; }
+.filter { display: grid; gap: .27rem; }
+.filter label { font-size: .83rem; font-weight: 650; }
+.filter input, .filter select { color: var(--ink); background: var(--card); padding: .56rem .65rem; border: 1px solid #adbdb0; border-radius: .4rem; width: 100%; }
+.search { flex: 1; min-width: min(100%, 18rem); }
+.records { border: 1px solid var(--line); border-radius: .55rem; background: var(--card); }
+.record { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .6rem 1rem; padding: .95rem 1rem; align-items: center; }
+.record + .record { border-top: 1px solid var(--line); }
+.record p, .record h3 { margin: 0; }
+.record h3 { font-size: 1.03rem; overflow-wrap: anywhere; }
+.record .meta { color: var(--muted); font-size: .86rem; margin-bottom: .24rem; }
+.record .detail { font-size: .88rem; line-height: 1.45; margin-top: .38rem; grid-column: 1 / -1; }
+.record .status { justify-self: end; font-size: .8rem; font-weight: 650; background: #e9f0e6; padding: .28rem .55rem; border-radius: .35rem; }
+.record .source-link { font-size: .83rem; }
+.empty { padding: 1.15rem 1rem; margin: 0; color: var(--muted); }
+#more { margin-top: .8rem; border: 1px solid #adbdb0; border-radius: .4rem; padding: .5rem .8rem; color: var(--accent); background: var(--card); }
+footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+.footer-inner, footer nav { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; }
+.footer-inner { justify-content: space-between; padding-block: .8rem; }
+@media (max-width: 680px) {
+  .frame { width: calc(100% - 2rem); }
+  .masthead-inner { min-height: 60px; }
+  .sources { grid-template-columns: 1fr; gap: .45rem; }
+  .directory { margin-top: 1.8rem; }
+  .record { grid-template-columns: 1fr; gap: .36rem; }
+  .record .status { justify-self: start; }
+}
