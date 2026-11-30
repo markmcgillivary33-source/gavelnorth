@@ -40,7 +40,7 @@ h1 { font-family: Georgia, serif; font-size: clamp(2.2rem, 5.5vw, 4.1rem); line-
 h2 { font-size: 1.18rem; margin: 0 0 .85rem; }
 .description { max-width: 62ch; font-size: 1.12rem; line-height: 1.55; }
 .timestamp { color: var(--muted); font-size: .9rem; }
-.sources { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+.sources { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: .75rem; }
 .source-card { padding: .9rem 1rem; border: 1px solid var(--line); border-radius: .55rem; background: var(--card); display: flex; flex-direction: column; justify-content: space-between; }
 .source-card a { font-weight: 730; }
 .source-card p { font-size: .88rem; color: var(--muted); line-height: 1.45; margin: .45rem 0 0; }

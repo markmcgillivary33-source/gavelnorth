@@ -21,6 +21,8 @@ let snapshot;
 let mode = "records";
 let shown = PAGE_SIZE;
 let currentMatches = [];
+let leafletMap = null;
+let markersLayer = null;
 
 function add(parent, tag, text, className) {
   const node = document.createElement(tag);
@@ -60,6 +62,15 @@ function populateFilters(data) {
   }
 }
 
+function safeHttpUrl(url) {
+  try {
+    const parsed = new URL(url, window.location.href);
+    return parsed.protocol === "https:" || parsed.protocol === "http:" ? parsed.href : "#";
+  } catch {
+    return "#";
+  }
+}
+
 function sourceCards(sources) {
   const list = byId("sources");
   const muniSelect = byId("municipality");
@@ -68,7 +79,8 @@ function sourceCards(sources) {
     option.value = key;
     const card = add(list, "article", "", "source-card");
     const top = add(card, "div", "");
-    add(top, "a", item.name).href = item.url;
+    const safeUrl = safeHttpUrl(item.url);
+    add(top, "a", item.name).href = safeUrl;
     add(top, "p", item.scope);
     const stale = !item.healthy || Date.now() - Date.parse(item.lastOk) > 36 * 3600 * 1000;
     card.dataset.state = stale ? "stale" : "current";
@@ -87,7 +99,7 @@ function sourceCards(sources) {
       resetPage();
     });
     const ext = add(actions, "a", "Official source ↗", "source-link");
-    ext.href = item.url;
+    ext.href = safeUrl;
   }
 }
 
@@ -158,7 +170,7 @@ function applyUrlParams() {
     byId("show-applications").setAttribute("aria-pressed", "false");
     byId("show-changes").setAttribute("aria-pressed", "true");
   }
-  const muni = params.get("municipality");
+  const muni = params.get("municipality") || params.get("muni");
   if (muni && byId("municipality").querySelector(`option[value="${CSS.escape(muni)}"]`)) {
     byId("municipality").value = muni;
   }
@@ -177,8 +189,8 @@ function applyUrlParams() {
 }
 
 function csvCell(value) {
-  let text = value == null ? "" : String(value);
-  if (/^[=+\-@\t\r]/.test(text)) text = "'" + text;
+  let text = value == null ? "" : String(value).replace(/[\r\n]+/g, " ");
+  if (/^[=+\-@\t\r\n]/.test(text)) text = "'" + text;
   return `"${text.replaceAll('"', '""')}"`;
 }
 
@@ -202,6 +214,63 @@ function exportCsv() {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+function updateMap(matches) {
+  const mapWrap = byId("map-wrap");
+  if (!mapWrap) return;
+  if (mode !== "map") {
+    mapWrap.style.display = "none";
+    records.style.display = "";
+    return;
+  }
+  mapWrap.style.display = "block";
+  records.style.display = "none";
+
+  if (typeof L === "undefined") {
+    mapWrap.innerHTML = "<p class='empty' style='padding:20px;text-align:center'>Leaflet map library is loading or unavailable.</p>";
+    return;
+  }
+
+  if (!leafletMap) {
+    leafletMap = L.map("map").setView([44.25, -76.9], 9);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: "&copy; OpenStreetMap contributors",
+    }).addTo(leafletMap);
+    markersLayer = L.layerGroup().addTo(leafletMap);
+  }
+
+  markersLayer.clearLayers();
+  const withCoords = matches.filter((r) => r.lat != null && r.lng != null);
+  results.textContent = `Showing ${withCoords.length} mapped applications (${matches.length - withCoords.length} without GIS coordinates)`;
+
+  for (const item of withCoords) {
+    const src = snapshot.sources[item.source] || { name: item.source, url: "#" };
+    const marker = L.circleMarker([item.lat, item.lng], {
+      radius: 7,
+      fillColor: item.status === "Approved" ? "#2e7d32" : (OPEN.has(item.status) ? "#1565c0" : "#757575"),
+      color: "#ffffff",
+      weight: 1.5,
+      opacity: 1,
+      fillOpacity: 0.85,
+    });
+    const popupContent = `
+      <div style="font-family:system-ui,sans-serif;font-size:13px;line-height:1.4">
+        <strong>${item.file}</strong> (${src.name})<br>
+        <span style="color:#555">${item.kind}</span><br>
+        <strong>Status:</strong> ${item.status}<br>
+        ${item.meeting ? `Public meeting: ${item.meeting}<br>` : ""}
+        <a href="${safeHttpUrl(src.url)}" target="_blank" rel="noopener" style="color:#0b5d3b;font-weight:600">Official municipal source &#8599;</a>
+      </div>
+    `;
+    marker.bindPopup(popupContent);
+    markersLayer.addLayer(marker);
+  }
+
+  setTimeout(() => {
+    if (leafletMap) leafletMap.invalidateSize();
+  }, 100);
+}
+
 function render() {
   if (!snapshot) return;
   const municipality = byId("municipality").value;
@@ -213,7 +282,8 @@ function render() {
     btn.setAttribute("aria-pressed", String(btn.dataset.source === municipality));
   });
 
-  const matches = snapshot[mode].filter((item) => {
+  const dataset = mode === "changes" ? snapshot.changes : snapshot.records;
+  const matches = dataset.filter((item) => {
     if (municipality && item.source !== municipality) return false;
     if (appType && item.kind !== appType) return false;
     if (appStatus === "__open__" && !OPEN.has(item.status)) return false;
@@ -221,8 +291,19 @@ function render() {
     const haystack = [item.file, item.kind, item.status, snapshot.sources[item.source].name].join(" ").toLowerCase();
     return terms.every((term) => haystack.includes(term));
   });
-  if (mode === "records") matches.sort(orderRecords);
+  if (mode === "records" || mode === "map") matches.sort(orderRecords);
   currentMatches = matches;
+
+  if (mode === "map") {
+    updateMap(matches);
+    more.hidden = true;
+    exportBtn.hidden = matches.length === 0;
+    const hasFilter = Boolean(municipality || appType || appStatus || terms.length);
+    clearBtn.hidden = !hasFilter;
+    syncUrl();
+    return;
+  }
+  updateMap(matches);
 
   records.replaceChildren();
   results.textContent = matches.length
@@ -248,13 +329,17 @@ function resetPage() {
   render();
 }
 
-for (const [key, view] of [["show-applications", "records"], ["show-changes", "changes"]]) {
-  byId(key).addEventListener("click", () => {
-    mode = view;
-    byId("show-applications").setAttribute("aria-pressed", String(mode === "records"));
-    byId("show-changes").setAttribute("aria-pressed", String(mode === "changes"));
-    resetPage();
-  });
+for (const [key, view] of [["show-applications", "records"], ["show-changes", "changes"], ["show-map", "map"]]) {
+  const el = byId(key);
+  if (el) {
+    el.addEventListener("click", () => {
+      mode = view;
+      byId("show-applications").setAttribute("aria-pressed", String(mode === "records"));
+      byId("show-changes").setAttribute("aria-pressed", String(mode === "changes"));
+      if (byId("show-map")) byId("show-map").setAttribute("aria-pressed", String(mode === "map"));
+      resetPage();
+    });
+  }
 }
 byId("municipality").addEventListener("change", resetPage);
 byId("app-type").addEventListener("change", resetPage);

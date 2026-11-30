@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://markmcgillivary33-source.github.io/gavelnorth/sitemap.xml
+# AI & LLM discovery: https://markmcgillivary33-source.github.io/gavelnorth/llms.txt

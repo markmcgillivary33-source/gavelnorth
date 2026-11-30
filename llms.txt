@@ -1,0 +1,20 @@
+# GavelNorth Watch
+
+> Independent public directory and daily change tracker for Ontario municipal planning applications (Belleville, Quinte West, and Prince Edward County).
+
+## Machine-Readable Endpoints
+- Interactive Tracker: https://markmcgillivary33-source.github.io/gavelnorth/
+- Live JSON Snapshot: https://markmcgillivary33-source.github.io/gavelnorth/watch.json
+- Free RSS Change Feed: https://markmcgillivary33-source.github.io/gavelnorth/feed.xml
+- Rolling Planning Digest: https://markmcgillivary33-source.github.io/gavelnorth/discovery/digest.html
+- Crawler Policy: https://markmcgillivary33-source.github.io/gavelnorth/bot.html
+
+## Live Municipal Coverage
+- Belleville (1 listings): https://markmcgillivary33-source.github.io/gavelnorth/discovery/belleville.html — Municipal development application tracker (Official source: https://www.belleville.ca/planning)
+- Prince Edward County (1 listings): https://markmcgillivary33-source.github.io/gavelnorth/discovery/prince-edward-county.html — Active planning applications (Official source: https://www.thecounty.ca/planning)
+- Quinte West (1 listings): https://markmcgillivary33-source.github.io/gavelnorth/discovery/quinte-west.html — Residential subdivisions (Official source: https://quintewest.maps.arcgis.com/apps/webappviewer)
+
+## Data & Privacy Policy
+- Collects published municipal metadata only (file numbers, application types, statuses, public meeting/council/decision dates).
+- Excludes applicant names, phone numbers, email addresses, street addresses, and free-text personal details.
+- Refreshed daily at 06:15 America/Toronto. Always confirm deadlines at the official municipal source.
