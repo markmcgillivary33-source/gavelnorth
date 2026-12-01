@@ -10,9 +10,10 @@
 - Crawler Policy: https://markmcgillivary33-source.github.io/gavelnorth/bot.html
 
 ## Live Municipal Coverage
-- Belleville (1 listings): https://markmcgillivary33-source.github.io/gavelnorth/discovery/belleville.html — Municipal development application tracker (Official source: https://www.belleville.ca/planning)
-- Prince Edward County (1 listings): https://markmcgillivary33-source.github.io/gavelnorth/discovery/prince-edward-county.html — Active planning applications (Official source: https://www.thecounty.ca/planning)
-- Quinte West (1 listings): https://markmcgillivary33-source.github.io/gavelnorth/discovery/quinte-west.html — Residential subdivisions (Official source: https://quintewest.maps.arcgis.com/apps/webappviewer)
+- Belleville (486 listings): https://markmcgillivary33-source.github.io/gavelnorth/discovery/belleville.html — Municipal development application tracker (Official source: https://www.belleville.ca/business-and-development/planning-and-development/development-applications/current-planning-and-development-applications/)
+- Kingston (439 listings): https://markmcgillivary33-source.github.io/gavelnorth/discovery/kingston.html — Active applications in the municipal development map (Official source: https://www.cityofkingston.ca/planning-and-development/development-applications/)
+- Prince Edward County (123 listings): https://markmcgillivary33-source.github.io/gavelnorth/discovery/prince-edward-county.html — Applications in the County’s development services dashboard (Official source: https://www.thecounty.ca/residents/services/planning/active-planning-applications/)
+- Quinte West (28 listings): https://markmcgillivary33-source.github.io/gavelnorth/discovery/quinte-west.html — Residential subdivisions in the municipal development map (Official source: https://quintewest.maps.arcgis.com/apps/webappviewer/index.html?id=694e57c470884bf9b4d778bde97597e8)
 
 ## Data & Privacy Policy
 - Collects published municipal metadata only (file numbers, application types, statuses, public meeting/council/decision dates).
